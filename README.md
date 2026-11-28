@@ -1,7 +1,5 @@
 # Work Copilot
 
-**Remember the context. Know who needs a reply. Keep your own workspace.**
-
 Work Copilot is a local-first companion for people juggling projects across rooms, notes, meetings, and engineering tools. It gathers selected evidence, keeps a durable attention queue, and helps you prepare a grounded response without rereading every conversation.
 
 Use the localhost dashboard to see what needs you; keep Claude or Antigravity for thinking, writing, and coding. Both can use the same local context through MCP. There is no required cloud account or paid model, and **the app never sends messages or changes external work systems**.
@@ -94,7 +92,7 @@ python3 -m venv .venv
 
 Dependencies are pinned; `constraints.txt` records the tested set. Launchers install initially or after a dependency change, rather than running pip on every unchanged launch.
 
-The current local-readiness validation has **165 passing tests** (the original MVP record had 79), actual local SDK client/server tests, fake-server OAuth tests, and fresh-install/HTTP restart checks. It does **not** include successful browser visual QA, a real model-agent session, or your company server. [Validation details](docs/VALIDATION.md) separate executed checks from blocked/unverified checks. [Local readiness](docs/LOCAL_READINESS.md) defines the remaining acceptance gates without claiming a “1.0” release.
+The [October 26, 2026 local-readiness pass](docs/VALIDATION.md#local-install-readiness-pass--2026-10-26) records local SDK, fresh-install, and HTTP restart checks. See the [current CI workflow](.github/workflows/ci.yml) and its [run history](https://github.com/Sean-Koval/work-copilot/actions/workflows/ci.yml) for the checkout you use. Browser visual QA, a real model-agent session, and your company server still need verification. [Local readiness](docs/LOCAL_READINESS.md) lists the remaining checks.
 
 The [architecture proposal](docs/ARCHITECTURE.md) describes longer-term possibilities; hosted deployment and external actions there are not current features.
 
