@@ -1,6 +1,6 @@
 # Install and try Work Copilot locally
 
-This is an early laptop prototype. **Python 3.11+ is required. Linux/Python 3.12 has been exercised; macOS, Windows, and your particular Claude/Antigravity client still need verification.** The first install downloads ordinary Python dependencies. Normal unchanged launches and the synthetic smoke test need no cloud account, paid model, or work credentials.
+This is an early laptop prototype. **Python 3.11+ is required. Hosted CI has passed fictional smoke tests on Linux, macOS and Windows. Your own laptop and Claude or Antigravity setup still need verification.** The first install downloads ordinary Python dependencies. Normal unchanged launches and the synthetic smoke test need no cloud account, paid model, or work credentials.
 
 ## 1. Install, then run the isolated check
 
@@ -36,7 +36,7 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m work_copilot smoke
 ```
 
-Check `py -3 --version` is 3.11 or newer first. macOS uses the shell commands above with an installed Python 3.11+, but is also unverified. No instructions here require changing execution policy or global Python packages.
+Check `py -3 --version` is 3.11 or newer first. On macOS, use the shell commands above with an installed Python 3.11+. No instructions here require changing execution policy or global Python packages.
 
 ## 2. Explore fictional work
 
@@ -91,7 +91,11 @@ See [Daily workflow](DAILY_WORKFLOW.md) for the regular loop and [connector/meta
 
 ## 4. Use the same state from an approved agent
 
-For Claude Code, run the `claude mcp add --scope user …` line that `init --wizard` printed; `doctor` prints it again when no registration is found. For other clients, add a stdio MCP server using the client's supported configuration interface. This is a conventional configuration example, **not a verified installation recipe for a specific client/version**. Use absolute paths, the same real data directory as the dashboard, and your actual timezone:
+For standalone Claude Code setup, run the `claude mcp add --scope user …` line from `init --wizard`. Doctor prints it again if it finds no registration.
+
+If your team uses Team Harness, use its printed `--scope local` registration from the work repository in place of the wizard's user-scoped command. Set `WORK_COPILOT_DATA_DIR` to the same approved private directory passed to the dashboard's `--data-dir` before registering. To change it later, remove the registration in that repo with `claude mcp remove --scope local work-copilot` and run the installer’s printed registration line again with the new value. [Three-tool pilot walkthrough](https://github.com/Sean-Koval/team-harness/blob/b70bcf4ebf9a453b481cc3de6ec5f2c1a0793e25/evals/three-tool-pilot/README.md)
+
+For other clients, use the client's supported stdio MCP configuration. The example uses absolute paths, the dashboard's data directory, and an explicit timezone. It still needs verification on your client version:
 
 ```json
 {
@@ -116,6 +120,12 @@ Ask the client to list projects, retrieve one source passage, then track a ficti
 
 ```sh
 ./run.sh --data-dir /absolute/private/copilot doctor --vault /absolute/work-vault
+```
+
+To inspect the Claude Code registration for a work repository, run the installed CLI from that repository. The clone launchers switch to the Work Copilot checkout before running a command.
+
+```sh
+work-copilot --data-dir /absolute/private/copilot doctor --vault /absolute/work-vault
 ```
 
 Doctor inspects local readiness; it does not authorize or contact a server. It also reports whether Claude Code has a `work-copilot` server registered (user scope, or local scope and `.mcp.json` for the project's git root, else the current directory; and whether it uses the same data directory), whether the vault sits in OneDrive, iCloud, Dropbox or Google Drive (company notes copied into personal sync) or under a symlink, whether a company overlay is applied, and whether a team `rules.json` beside the database is valid (the dashboard and MCP server refuse to start on a bad one). Each reports `ok`, `warning` or `error`, with a `fix` when not ok; it only reads files. The company overlay names the work site, knowledge space, Jira project and review room this install serves. team-harness renders it from the company's org overlay (`python3 scripts/work_copilot_overlay.py --harness <name> --out /absolute/work-copilot-overlay.json`, `py -3` on Windows; its `install_local.py` prints the same commands). Apply it with this launcher, which changes to its own directory, so give the file's absolute path: `./run.sh --data-dir /absolute/private/copilot overlay apply /absolute/work-copilot-overlay.json` (on Windows, `.\run.ps1` with the same arguments). That checks it and records it as `overlay.json` in the data directory, and `overlay show` prints it. It holds places, never credentials, and applying it contacts nothing. A placeholder overlay (the public example) is reported as a warning. For an approved Symphony OAuth MCP endpoint, follow [Symphony MCP setup](SYMPHONY_MCP.md). Endpoint tools, scopes and response schema must be verified against your actual server. No vendor-specific Jira/GitHub/Confluence integration or live company-server test is implied by the fictional demo or smoke result.

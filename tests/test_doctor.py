@@ -116,6 +116,7 @@ def _registration(tmp_path, monkeypatch, user=None, project=None, local=None):
     from work_copilot.doctor import _mcp_registration_check
     monkeypatch.delenv('CLAUDE_CONFIG_DIR', raising=False)
     home=tmp_path/'home';home.mkdir(exist_ok=True);cwd=tmp_path/'cwd';cwd.mkdir(exist_ok=True)
+    (cwd/'.git').mkdir(exist_ok=True)
     config={}
     if user is not None: config['mcpServers']=user
     if local is not None: config['projects']={str(cwd):{'mcpServers':local}}

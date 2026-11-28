@@ -1,12 +1,10 @@
 # Work Copilot
 
-**Remember the context. Know who needs a reply. Keep your own workspace.**
-
 Work Copilot is a local-first companion for people juggling projects across rooms, notes, meetings, and engineering tools. It gathers selected evidence, keeps a durable attention queue, and helps you prepare a grounded response without rereading every conversation.
 
 Use the localhost dashboard to see what needs you; keep Claude or Antigravity for thinking, writing, and coding. Both can use the same local context through MCP. There is no required cloud account or paid model, and **the app never sends messages or changes external work systems**.
 
-**Status:** working proof of concept, not a certified workplace deployment. Linux/Python 3.12 has recorded local validation. Your laptop, chosen agent, and company connectors still need their own checks. See [local readiness](docs/LOCAL_READINESS.md).
+**Status:** working proof of concept, not a certified workplace deployment. Hosted CI has passed fictional smoke tests on Linux, macOS and Windows. Your laptop, chosen agent, and company connectors still need their own checks. See [local readiness](docs/LOCAL_READINESS.md).
 
 ## Try it with fictional work
 
@@ -26,7 +24,7 @@ Or work from a clone: `./run.sh smoke`, then `./run.sh` (it installs into the ch
 
 Open **http://127.0.0.1:8765**. Stop with Ctrl+C. Restarting keeps the demo state. No login service is installed.
 
-Windows PowerShell: `./run.ps1`. This launcher is provided, but Windows and macOS runtime checks remain unverified. [Getting started](docs/GETTING_STARTED.md) covers installation, private storage, timezone, diagnostics, and agent setup.
+Windows PowerShell: `./run.ps1`. The hosted CI result covers the fictional smoke test. Your laptop still needs its own check. [Getting started](docs/GETTING_STARTED.md) covers installation, private storage, timezone, diagnostics, and agent setup.
 
 ## What it helps with
 
@@ -94,7 +92,7 @@ python3 -m venv .venv
 
 Dependencies are pinned; `constraints.txt` records the tested set. Launchers install initially or after a dependency change, rather than running pip on every unchanged launch.
 
-The current local-readiness validation has **165 passing tests** (the original MVP record had 79), actual local SDK client/server tests, fake-server OAuth tests, and fresh-install/HTTP restart checks. It does **not** include successful browser visual QA, a real model-agent session, or your company server. [Validation details](docs/VALIDATION.md) separate executed checks from blocked/unverified checks. [Local readiness](docs/LOCAL_READINESS.md) defines the remaining acceptance gates without claiming a “1.0” release.
+The [October 26, 2026 local-readiness pass](docs/VALIDATION.md#local-install-readiness-pass--2026-10-26) records local SDK, fresh-install, and HTTP restart checks. See the [current CI workflow](.github/workflows/ci.yml) and its [run history](https://github.com/Sean-Koval/work-copilot/actions/workflows/ci.yml) for the checkout you use. Browser visual QA, a real model-agent session, and your company server still need verification. [Local readiness](docs/LOCAL_READINESS.md) lists the remaining checks.
 
 The [architecture proposal](docs/ARCHITECTURE.md) describes longer-term possibilities; hosted deployment and external actions there are not current features.
 
