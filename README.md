@@ -4,7 +4,7 @@ Work Copilot is a local-first companion for people juggling projects across room
 
 Use the localhost dashboard to see what needs you; keep Claude or Antigravity for thinking, writing, and coding. Both can use the same local context through MCP. There is no required cloud account or paid model, and **the app never sends messages or changes external work systems**.
 
-**Status:** working proof of concept, not a certified workplace deployment. Linux/Python 3.12 has recorded local validation. Your laptop, chosen agent, and company connectors still need their own checks. See [local readiness](docs/LOCAL_READINESS.md).
+**Status:** working proof of concept, not a certified workplace deployment. Hosted CI has passed fictional smoke tests on Linux, macOS and Windows. Your laptop, chosen agent, and company connectors still need their own checks. See [local readiness](docs/LOCAL_READINESS.md).
 
 ## Try it with fictional work
 
@@ -24,7 +24,7 @@ Or work from a clone: `./run.sh smoke`, then `./run.sh` (it installs into the ch
 
 Open **http://127.0.0.1:8765**. Stop with Ctrl+C. Restarting keeps the demo state. No login service is installed.
 
-Windows PowerShell: `./run.ps1`. This launcher is provided, but Windows and macOS runtime checks remain unverified. [Getting started](docs/GETTING_STARTED.md) covers installation, private storage, timezone, diagnostics, and agent setup.
+Windows PowerShell: `./run.ps1`. The hosted CI result covers the fictional smoke test. Your laptop still needs its own check. [Getting started](docs/GETTING_STARTED.md) covers installation, private storage, timezone, diagnostics, and agent setup.
 
 ## What it helps with
 

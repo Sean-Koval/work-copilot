@@ -1,6 +1,6 @@
 # Install and try Work Copilot locally
 
-This is an early laptop prototype. **Python 3.11+ is required. Linux/Python 3.12 has been exercised; macOS, Windows, and your particular Claude/Antigravity client still need verification.** The first install downloads ordinary Python dependencies. Normal unchanged launches and the synthetic smoke test need no cloud account, paid model, or work credentials.
+This is an early laptop prototype. **Python 3.11+ is required. Hosted CI has passed fictional smoke tests on Linux, macOS and Windows. Your own laptop and Claude or Antigravity setup still need verification.** The first install downloads ordinary Python dependencies. Normal unchanged launches and the synthetic smoke test need no cloud account, paid model, or work credentials.
 
 ## 1. Install, then run the isolated check
 
@@ -36,7 +36,7 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m work_copilot smoke
 ```
 
-Check `py -3 --version` is 3.11 or newer first. macOS uses the shell commands above with an installed Python 3.11+, but is also unverified. No instructions here require changing execution policy or global Python packages.
+Check `py -3 --version` is 3.11 or newer first. On macOS, use the shell commands above with an installed Python 3.11+. No instructions here require changing execution policy or global Python packages.
 
 ## 2. Explore fictional work
 
