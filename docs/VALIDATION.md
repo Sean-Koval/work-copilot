@@ -1,5 +1,7 @@
 # MVP validation boundary
 
+For the later Linux browser check, see [Does Today remember the order I pinned?](TODAY_FOCUS_VERIFICATION.md). It includes the command, the expected observations and how to interpret a failure after restart.
+
 Validation performed on Linux with Python 3.12. No workplace account, real Symphony grant, private work message, external send, or paid model call was used by the application tests.
 
 ## Executed
