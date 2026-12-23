@@ -1,5 +1,7 @@
 # Work Copilot
 
+> **Parked 2026-12: a working prototype, not maintained; see KAN-742.**
+
 Work Copilot is a local-first companion for people juggling projects across rooms, notes, meetings, and engineering tools. It gathers selected evidence, keeps a durable attention queue, and helps you prepare a grounded response without rereading every conversation.
 
 Use the localhost dashboard to see what needs you; keep Claude or Antigravity for thinking, writing, and coding. Both can use the same local context through MCP. There is no required cloud account or paid model, and **the app never sends messages or changes external work systems**.
